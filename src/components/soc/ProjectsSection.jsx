@@ -57,7 +57,7 @@ function ProjectCard({ project, featured = false, coverMode = 'photo', onOpen })
             ? 'transform 0.3s ease-out, border-color 0.25s ease, box-shadow 0.25s ease'
             : 'transform 0.08s linear',
       }}
-      className={`group rounded-2xl overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#191325] to-[#0e0c18] border ${
+      className={`w-full h-full group rounded-2xl overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#191325] to-[#0e0c18] border ${
         featured ? 'border-[#8B5CF6]/55 shadow-purple-soft' : 'border-[#725493]/45'
       } hover:border-[#cba1ff] hover:shadow-[0_12px_36px_rgba(125,69,173,0.22)]`}
     >
@@ -324,14 +324,26 @@ export default function ProjectsSection({ externalProject, onClearExternalProjec
             </h3>
           </div>
           <div className="grid grid-cols-1 min-[631px]:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featuredProjects.map((proj) => (
-              <ProjectCard
+            {featuredProjects.map((proj, idx) => (
+              <motion.div
                 key={proj.slug}
-                project={proj}
-                featured
-                coverMode={coverMode}
-                onOpen={openProject}
-              />
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{
+                  duration: 0.42,
+                  delay: Math.min(idx * 0.06, 0.24),
+                  ease: 'easeOut',
+                }}
+                className="h-full flex flex-col"
+              >
+                <ProjectCard
+                  project={proj}
+                  featured
+                  coverMode={coverMode}
+                  onOpen={openProject}
+                />
+              </motion.div>
             ))}
           </div>
         </div>
@@ -411,13 +423,26 @@ export default function ProjectsSection({ externalProject, onClearExternalProjec
               layout
               className="grid grid-cols-1 min-[631px]:grid-cols-2 lg:grid-cols-3 gap-5"
             >
-              {visibleProjects.map((proj) => (
-                <ProjectCard
+              {visibleProjects.map((proj, idx) => (
+                <motion.div
                   key={proj.slug}
-                  project={proj}
-                  coverMode={coverMode}
-                  onOpen={openProject}
-                />
+                  layout="position"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: Math.min((idx % 3) * 0.06, 0.18),
+                    ease: 'easeOut',
+                  }}
+                  className="h-full flex flex-col"
+                >
+                  <ProjectCard
+                    project={proj}
+                    coverMode={coverMode}
+                    onOpen={openProject}
+                  />
+                </motion.div>
               ))}
 
               {showContactSignatureTile && (

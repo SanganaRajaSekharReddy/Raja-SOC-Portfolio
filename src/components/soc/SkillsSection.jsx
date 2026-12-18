@@ -102,11 +102,19 @@ export default function SkillsSection({ onOpenProject }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {skillGroups.map((group) => {
+          {skillGroups.map((group, idx) => {
             const GroupIcon = GROUP_ICON[group.id] || Shield;
             return (
-              <div
+              <motion.div
                 key={group.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.4,
+                  delay: Math.min(idx * 0.05, 0.25),
+                  ease: 'easeOut',
+                }}
                 className="soc-glass soc-glass-hover rounded-2xl p-6 space-y-4"
               >
                 <div className="flex items-center gap-3">
@@ -151,7 +159,7 @@ export default function SkillsSection({ onOpenProject }) {
                     );
                   })}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -15,7 +15,13 @@ export default function AboutTimelineSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Heading + Bio */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="lg:col-span-5 space-y-4"
+          >
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#C4B5FD]">
               // 04 &nbsp; ABOUT ME
             </p>
@@ -47,7 +53,7 @@ export default function AboutTimelineSection() {
                 <Linkedin className="w-4 h-4" /> LinkedIn
               </a>
             </div>
-          </div>
+          </motion.div>
 
           {/* Animated Experience & Education Vertical Timelines */}
           <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-8">

@@ -11,6 +11,7 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { person, violetAssets } from '../../data/socPortfolioAdapter';
 import MagneticButton from '../common/MagneticButton';
 
@@ -244,7 +245,13 @@ export default function ContactSection({ sendMessage }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+        >
           {/* Direct Contact Channels */}
           <div className="lg:col-span-5 soc-glass rounded-2xl p-6 space-y-5 flex flex-col justify-between">
             <div className="space-y-5">
@@ -502,7 +509,7 @@ export default function ContactSection({ sendMessage }) {
               {shieldSignature}
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

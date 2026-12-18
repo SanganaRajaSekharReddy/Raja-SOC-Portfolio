@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Download,
   Eye,
@@ -300,26 +301,6 @@ export default function HeroSection({ onOpenResume, onNavigateSection }) {
               </a>
             </div>
 
-            {/* Mobile Motion Pause / Play Control (Terminal stays hidden on < 768px) */}
-            <div className="md:hidden">
-              <button
-                type="button"
-                onClick={handleTogglePause}
-                aria-pressed={paused}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-[#C4B5FD] bg-[#0D0B16]/90 border border-[#8B5CF6]/30 hover:border-[#A855F7]"
-              >
-                {paused ? (
-                  <>
-                    <Play className="w-3.5 h-3.5 text-[#22C55E]" /> Play motion
-                  </>
-                ) : (
-                  <>
-                    <Pause className="w-3.5 h-3.5 text-[#A855F7]" /> Pause motion
-                  </>
-                )}
-              </button>
-            </div>
-
             {/* Interactive Simulated SOC Terminal (hidden on mobile) */}
             <div className="hidden md:block w-full">
               <HackerTerminal
@@ -333,68 +314,93 @@ export default function HeroSection({ onOpenResume, onNavigateSection }) {
           </div>
 
           {/* Right Column: Dual Rotating Purple Orbits + Original Suit Portrait */}
-          <div className="lg:col-span-5 relative flex items-end justify-center h-[360px] sm:h-[440px] lg:h-[520px] select-none">
-            {/* Ambient radial glow strictly behind portrait */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-4 rounded-full blur-3xl opacity-75"
-              style={{
-                background:
-                  'radial-gradient(ellipse at 50% 52%, rgba(139, 92, 246, 0.36), rgba(168, 85, 247, 0.14) 45%, transparent 74%)',
-              }}
-            />
-
-            {/* Subtle holographic scan beam behind portrait (never over face) */}
-            {!paused && (
+          <div className="lg:col-span-5 flex flex-col items-center select-none">
+            <div className="relative flex items-end justify-center w-full h-[360px] sm:h-[430px] lg:h-[500px]">
+              {/* Ambient radial glow strictly behind portrait */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-10 top-6 h-24 z-0 bg-gradient-to-b from-transparent via-[#8B5CF6]/15 to-transparent hero-scan-line"
+                className="pointer-events-none absolute inset-4 rounded-full blur-3xl opacity-75"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at 50% 52%, rgba(139, 92, 246, 0.36), rgba(168, 85, 247, 0.14) 45%, transparent 74%)',
+                }}
               />
-            )}
 
-            {/* Rotating Orbital Bands Canvas (orbits.js) */}
-            <canvas
-              ref={canvasRef}
-              aria-hidden="true"
-              data-orbit-running={!paused ? 'true' : 'false'}
-              width={1000}
-              height={820}
-              className="pointer-events-none absolute inset-0 w-full h-full object-contain z-0"
-              style={{
-                transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)`,
-                transition: 'transform 0.2s ease-out',
-              }}
-            />
+              {/* Subtle holographic scan beam behind portrait (never over face) */}
+              {!paused && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-10 top-6 h-24 z-0 bg-gradient-to-b from-transparent via-[#8B5CF6]/15 to-transparent hero-scan-line"
+                />
+              )}
 
-            {/* Original Formal Suit Portrait (static, crisp, unobstructed) */}
-            {profileUrl && (
-              <img
-                src={profileUrl}
-                alt="S. Raja Sekhar Reddy in a dark formal suit"
-                className="relative z-10 h-[94%] w-auto max-w-full object-contain object-bottom portrait-bottom-fade"
-                loading="eager"
-                decoding="async"
-              />
-            )}
-
-            {/* Simulated Alert Toast Badge (never overlaps face — positioned at upper-right corner) */}
-            {activeToast?.[2] && !paused && (
-              <div
+              {/* Rotating Orbital Bands Canvas (orbits.js) */}
+              <canvas
+                ref={canvasRef}
                 aria-hidden="true"
-                className="pointer-events-none absolute right-2 top-8 sm:top-12 z-20 px-3 py-2 rounded-xl bg-[#0D0B16]/95 border text-left shadow-xl"
-                style={{ borderColor: activeToast[3] }}
-              >
-                <span
-                  className="block font-mono text-[10px] font-bold tracking-wider"
-                  style={{ color: activeToast[3] }}
+                data-orbit-running={!paused ? 'true' : 'false'}
+                width={1000}
+                height={820}
+                className="pointer-events-none absolute inset-0 w-full h-full object-contain z-0"
+                style={{
+                  transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)`,
+                  transition: 'transform 0.2s ease-out',
+                }}
+              />
+
+              {/* Original Formal Suit Portrait (smooth fade-in + scale-up, never obscures face) */}
+              {profileUrl && (
+                <motion.img
+                  src={profileUrl}
+                  alt="S. Raja Sekhar Reddy in a dark formal suit"
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.65, ease: 'easeOut' }}
+                  className="relative z-10 h-[94%] w-auto max-w-full object-contain object-bottom portrait-bottom-fade"
+                  loading="eager"
+                  decoding="async"
+                />
+              )}
+
+              {/* Simulated Alert Toast Badge (never overlaps face — positioned at upper-right corner) */}
+              {activeToast?.[2] && !paused && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-2 top-8 sm:top-12 z-20 px-3 py-2 rounded-xl bg-[#0D0B16]/95 border text-left shadow-xl"
+                  style={{ borderColor: activeToast[3] }}
                 >
-                  {toastTag} · SIMULATED
-                </span>
-                <span className="block font-mono text-[11px] text-white mt-0.5">
-                  {activeToast[2]}
-                </span>
-              </div>
-            )}
+                  <span
+                    className="block font-mono text-[10px] font-bold tracking-wider"
+                    style={{ color: activeToast[3] }}
+                  >
+                    {toastTag} · SIMULATED
+                  </span>
+                  <span className="block font-mono text-[11px] text-white mt-0.5">
+                    {activeToast[2]}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Visible Pause / Resume Control for Orbital Rings (Desktop & Mobile) */}
+            <button
+              type="button"
+              data-orbit-toggle="hero"
+              onClick={handleTogglePause}
+              aria-pressed={paused}
+              aria-label={paused ? 'Resume orbital ring animation' : 'Pause orbital ring animation'}
+              className="mt-2 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono text-[#C4B5FD] bg-[#0D0B16]/90 border border-[#8B5CF6]/40 hover:border-[#C4B5FD] hover:text-white shadow-lg transition-colors"
+            >
+              {paused ? (
+                <>
+                  <Play className="w-3.5 h-3.5 text-[#22C55E]" /> Resume
+                </>
+              ) : (
+                <>
+                  <Pause className="w-3.5 h-3.5 text-[#A855F7]" /> Pause
+                </>
+              )}
+            </button>
           </div>
         </div>
       </div>

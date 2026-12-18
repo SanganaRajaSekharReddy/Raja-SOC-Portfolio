@@ -112,8 +112,16 @@ export default function CertificationsSection() {
             const spanClass = idx < 4 ? 'lg:col-span-3' : 'lg:col-span-4';
 
             return (
-              <article
+              <motion.article
                 key={file}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.42,
+                  delay: Math.min(idx * 0.05, 0.25),
+                  ease: 'easeOut',
+                }}
                 className={`${spanClass} soc-glass soc-glass-hover rounded-2xl overflow-hidden flex flex-col justify-between`}
               >
                 <div>
@@ -177,7 +185,7 @@ export default function CertificationsSection() {
                     <Download className="w-3.5 h-3.5" />
                   </a>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

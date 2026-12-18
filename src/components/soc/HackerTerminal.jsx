@@ -222,15 +222,16 @@ export default function HackerTerminal({
         <button
           type="button"
           onClick={onTogglePause}
+          aria-pressed={paused}
           className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#A1A1AA] hover:text-white underline underline-offset-4"
         >
           {paused ? (
             <>
-              <Play className="w-3 h-3 text-[#22C55E]" /> Play motion
+              <Play className="w-3 h-3 text-[#22C55E]" /> Resume
             </>
           ) : (
             <>
-              <Pause className="w-3 h-3 text-[#A855F7]" /> Pause motion
+              <Pause className="w-3 h-3 text-[#A855F7]" /> Pause
             </>
           )}
         </button>

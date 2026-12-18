@@ -191,8 +191,8 @@ export default function ContactSection({ sendMessage }) {
     setStatus({ type: 'sending', text: '' });
     try {
       const result = await sendMessage(payload);
-      if (!result || result.status !== 200) {
-        throw new Error('Delivery unconfirmed');
+      if (!result || result.status < 200 || result.status >= 300) {
+        throw new Error(`Delivery unconfirmed (status ${result?.status ?? 'unknown'})`);
       }
       recordSubmissionTimestamp(Date.now());
       setStatus({
@@ -200,7 +200,11 @@ export default function ContactSection({ sendMessage }) {
         text: 'Message delivered successfully. Thank you for reaching out!',
       });
       setForm(INITIAL_FORM);
-    } catch {
+    } catch (err) {
+      console.error('[ContactForm] EmailJS delivery failed:', {
+        status: err?.status ?? null,
+        text: err?.text || err?.message || 'Unknown error',
+      });
       setStatus({
         type: 'error',
         text: 'Delivery could not be confirmed. Please try again or use the direct email link.',

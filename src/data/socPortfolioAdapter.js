@@ -120,7 +120,10 @@ export const enrichedProjects = rawProjects.map((p, idx) => {
   }));
 
   const boardOrder = PHOTO_COVERS.indexOf(title);
-  const number = String((boardOrder >= 0 ? boardOrder : idx) + 1).padStart(2, '0');
+  const number = String(boardOrder >= 0
+    ? boardOrder + 1
+    : PHOTO_COVERS.length + rawProjects.slice(0, idx + 1).filter((item) => !PHOTO_COVERS.includes(item.title)).length
+  ).padStart(2, '0');
 
   return {
     index: idx,
@@ -214,7 +217,7 @@ export const skillGroups = [
       {
         name: 'Burp Suite',
         tag: 'HTTP Request Review',
-        matchTerms: ['safeline', 'web', 'http'],
+        matchTerms: ['burp suite', 'safeline', 'web', 'http'],
       },
       {
         name: 'Nessus',
@@ -224,7 +227,7 @@ export const skillGroups = [
       {
         name: 'OWASP Top 10',
         tag: 'Web Risk Checks',
-        matchTerms: ['safeline', 'trustvault', 'vaulttrail'],
+        matchTerms: ['owasp', 'juice shop', 'safeline', 'trustvault', 'vaulttrail'],
       },
     ],
   },

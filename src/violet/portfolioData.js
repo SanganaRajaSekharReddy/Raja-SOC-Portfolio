@@ -308,6 +308,47 @@ export const projects = [
     "featured": true
   },
   {
+    "title": "Burp Suite Web Application Security Lab",
+    "category": "Web Security",
+    "tools": "Burp Suite / OWASP Juice Shop / SafeLine WAF / Docker / Kali Linux",
+    "summary": "Analyzing HTTP request and response behavior in an authorized local web security lab.",
+    "method": "I used Burp Suite Proxy and Repeater to inspect traffic from a locally hosted OWASP Juice Shop application and established a successful HTTP baseline. I reviewed server error behavior and SafeLine WAF monitoring during controlled tests.",
+    "lesson": "A successful HTTP 200 response established the baseline, while a database error was an investigation signal, not proof of full vulnerability impact. I documented defensive recommendations including parameterized queries, generic error responses and WAF log review.",
+    "repo": "",
+    "photos": [
+      [
+        "burpsuite-connectivity.webp",
+        "Initial local application connection timeout"
+      ],
+      [
+        "burpsuite-proxy-waf.webp",
+        "Burp Suite Proxy and SafeLine verification timeout"
+      ],
+      [
+        "burpsuite-http-200.webp",
+        "Burp Suite Repeater: successful HTTP 200 response"
+      ]
+    ],
+    "flow": [],
+    "steps": [
+      {
+        "label": "Local connectivity troubleshooting",
+        "index": 0
+      },
+      {
+        "label": "Proxy and WAF verification",
+        "index": 1
+      },
+      {
+        "label": "Successful HTTP response baseline",
+        "index": 2
+      }
+    ],
+    "start": 2,
+    "cover": "burpsuite-http-200.webp",
+    "featured": false
+  },
+  {
     "title": "SafeLine web firewall",
     "category": "Network",
     "tools": "Docker / Ubuntu / SafeLine",

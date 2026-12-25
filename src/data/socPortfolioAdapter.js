@@ -39,7 +39,7 @@ export const PHOTO_COVERS = [
   'Nmap service inventory',
   'Windows connection review',
   'DNS cache investigation',
-  'pfSense network lab',
+  'pfSense + Wazuh SOC Lab',
   'CineVerse',
   'TrustVault',
   'Bank loan manager',
@@ -85,6 +85,7 @@ export function getPhotoCropStyle(title) {
 export const enrichedProjects = rawProjects.map((p, idx) => {
   const {
     title,
+    slug: customSlug = '',
     category,
     tools,
     summary,
@@ -128,7 +129,7 @@ export const enrichedProjects = rawProjects.map((p, idx) => {
   return {
     index: idx,
     number,
-    slug: slugify(title),
+    slug: customSlug || slugify(title),
     title,
     category,
     tools,

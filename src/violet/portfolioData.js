@@ -927,22 +927,77 @@ export const projects = [
     "featured": false
   },
   {
-    "title": "pfSense network lab",
+    "title": "pfSense + Wazuh SOC Lab",
+    "slug": "pfsense-network-lab",
     "category": "Network",
-    "tools": "pfSense / VirtualBox / Kali",
-    "summary": "Verifying the route between a virtual client and its gateway.",
-    "method": "I configured a virtual LAN in VirtualBox and checked connectivity from a Kali Linux machine to the pfSense gateway.",
-    "lesson": "The client reached its gateway. That gave me a starting point for distinguishing routing issues from firewall filtering.",
+    "tools": "pfSense / Wazuh / VirtualBox / Kali Linux / Ubuntu / tcpdump",
+    "summary": "Segmented a virtual LAN and DMZ, validated firewall access controls, and traced blocked traffic into Wazuh through syslog.",
+    "method": "I built an authorized VirtualBox lab with Kali Linux in the LAN and an Ubuntu test web service in the DMZ. I compared allowed and blocked HTTP requests with pfSense logs, corrected rule order and a secondary-adapter return route, and restored internet and DNS connectivity. I configured remote syslog, verified delivery with tcpdump, and confirmed raw pfSense filterlog events in the Wazuh JSON archive.",
+    "lesson": "A timeout alone did not prove firewall enforcement; correlating the connection with firewall and Wazuh evidence established where traffic was blocked. I verified log ingestion, not custom automated pfSense alerting. Seven reviewed screenshots are shown here; the full 37-image evidence archive remains private.",
     "repo": "",
-    "photos": [],
-    "flow": [
-      "Kali virtual machine",
-      "Virtual LAN",
-      "pfSense gateway",
-      "Ping confirmed"
+    "photos": [
+      [
+        "pfsense-wazuh-web-service.webp",
+        "Ubuntu test HTTP service running in the DMZ"
+      ],
+      [
+        "pfsense-wazuh-test-rule.webp",
+        "Temporary HTTP block rule during controlled validation (pending changes)"
+      ],
+      [
+        "pfsense-wazuh-http-validation.webp",
+        "Allowed HTTP request followed by timeout during block test"
+      ],
+      [
+        "pfsense-wazuh-firewall-logs.webp",
+        "Filtered pfSense ICMP pass and block records"
+      ],
+      [
+        "pfsense-wazuh-service-health.webp",
+        "Ubuntu DMZ route and active Wazuh manager, indexer and dashboard"
+      ],
+      [
+        "pfsense-wazuh-syslog-capture.webp",
+        "tcpdump confirms syslog datagrams arriving at the Wazuh host"
+      ],
+      [
+        "pfsense-wazuh-archive-evidence.webp",
+        "Original archived pfSense filterlog entries and Wazuh manager restart"
+      ]
     ],
-    "steps": [],
-    "start": 0,
+    "flow": [
+      "Kali LAN",
+      "pfSense policy",
+      "Ubuntu DMZ",
+      "pfSense syslog to Wazuh"
+    ],
+    "steps": [
+      {
+        "label": "Test web service in DMZ",
+        "index": 0
+      },
+      {
+        "label": "HTTP allow and block validation",
+        "index": 2
+      },
+      {
+        "label": "Correlate firewall log records",
+        "index": 3
+      },
+      {
+        "label": "Wazuh services active",
+        "index": 4
+      },
+      {
+        "label": "Confirm syslog packet delivery",
+        "index": 5
+      },
+      {
+        "label": "Review archived firewall events",
+        "index": 6
+      }
+    ],
+    "start": 5,
     "cover": "cover-pfsense-network-lab.webp",
     "featured": false
   },
